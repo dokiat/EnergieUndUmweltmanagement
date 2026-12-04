@@ -311,52 +311,6 @@ header{
   grid-template-rows:minmax(0,1fr);
 }
 
-.viewer-toolbar{
-  display:none;
-  flex:0 0 auto;
-  flex-direction:column;
-  align-items:stretch;
-  gap:10px;
-  padding:12px 20px;
-  background:#f0f2f4;
-  border-top:1px solid var(--border);
-}
-
-.workspace:has(#viewerWrap[style*="grid"]) .viewer-toolbar{
-  display:flex;
-}
-
-.viewer-title{
-  font-size:.85rem;
-  font-weight:bold;
-  overflow:hidden;
-  white-space:nowrap;
-  text-overflow:ellipsis;
-}
-
-.toolbar-actions{
-  display:flex;
-  gap:8px;
-  flex:0 0 auto;
-  flex-wrap:wrap;
-}
-
-.toolbar-btn{
-  flex:1;
-  min-height:40px;
-  border:1px solid var(--border);
-  background:#fff;
-  color:var(--text);
-  padding:7px 11px;
-  border-radius:7px;
-  cursor:pointer;
-}
-
-.toolbar-btn:hover{
-  border-color:var(--primary);
-  color:var(--primary-dark);
-}
-
 iframe{
   display:block;
   width:100%;
@@ -520,14 +474,6 @@ footer{
       <div id="tree"></div>
     </nav>
 
-    <div id="viewerToolbar" class="viewer-toolbar">
-      <div id="viewerTitle" class="viewer-title">Lernelement</div>
-      <div class="toolbar-actions">
-        <button id="reloadButton" class="toolbar-btn" type="button">Neu laden</button>
-        <button id="homeToolbarButton" class="toolbar-btn" type="button">Übersicht</button>
-      </div>
-    </div>
-
     <footer>
       <a href="https://hochschule-burgenland.at/" target="_blank" rel="noopener noreferrer">Hochschule Burgenland</a><br>
       <a href="https://hochschule-burgenland.at/studium-weiterbildung/studienangebot/studiengang/energy/" target="_blank" rel="noopener noreferrer">Department Energie und Umwelt</a>
@@ -570,7 +516,6 @@ const statusElement = document.getElementById("status");
 const startPage = document.getElementById("startPage");
 const viewerWrap = document.getElementById("viewerWrap");
 const viewer = document.getElementById("viewer");
-const viewerTitle = document.getElementById("viewerTitle");
 const homeButton = document.getElementById("homeButton");
 const overviewGrid = document.getElementById("overviewGrid");
 const searchInput = document.getElementById("search");
@@ -630,7 +575,6 @@ function showHome(updateHash=true){
   viewer.src = "about:blank";
   viewerWrap.style.display = "none";
   startPage.style.display = "block";
-  viewerTitle.textContent = "Lernelement";
   setActive("home");
 
   if(updateHash){
@@ -646,7 +590,6 @@ function openElement(id,updateHash=true){
 
   startPage.style.display = "none";
   viewerWrap.style.display = "grid";
-  viewerTitle.textContent = humanize(item.path.split("/").pop());
   viewer.src = encodePath(item.path);
   setActive(id);
 
@@ -849,14 +792,6 @@ async function loadRepositoryStructure(){
 }
 
 homeButton.addEventListener("click",() => showHome());
-document.getElementById("homeToolbarButton").addEventListener("click",() => showHome());
-
-document.getElementById("reloadButton").addEventListener("click",() => {
-  const current = viewer.getAttribute("src");
-  if(current && current !== "about:blank"){
-    viewer.src = current;
-  }
-});
 
 document.getElementById("menuToggle").addEventListener("click",() => {
   sidebar.classList.toggle("open");
