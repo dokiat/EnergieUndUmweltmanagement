@@ -761,6 +761,13 @@ async function loadRepositoryStructure(){
       .filter(item => item.path.toLowerCase() !== "index.html")
       .filter(item => !item.path.split("/").some(part => part.startsWith(".")));
 
+    const localPath = "energie/prozesstechnik/06_kwk_dampfprozess_interaktiv.html";
+    const isLocal = location.protocol === "file:" || ["localhost","127.0.0.1","[::1]"].includes(location.hostname);
+    const addedLocal = isLocal && !files.some(file => file.path === localPath);
+    if(addedLocal){
+      files.push({path:localPath});
+    }
+
     const tree = makeTree(files);
 
     treeElement.innerHTML = renderNode(tree);
@@ -768,7 +775,7 @@ async function loadRepositoryStructure(){
     installTreeEvents();
 
     statusElement.textContent =
-      `${files.length} Lernelement${files.length === 1 ? "" : "e"} · ${branch}`;
+      `${files.length} Lernelement${files.length === 1 ? "" : "e"} · ${branch}${addedLocal ? " · inkl. lokalem Element" : ""}`;
 
     if(location.hash.length > 1){
       const id = decodeURIComponent(location.hash.slice(1));
